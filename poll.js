@@ -1,3 +1,4 @@
+document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "light";
 const choices = ["Restrict access", "Verify outputs", "Limit sensitive data"];
 const get = id => document.getElementById(id);
 const status = get("status");
@@ -72,7 +73,7 @@ function startRoom() {
       const label = document.createElement("span");
       label.textContent = choice;
       const count = document.createElement("strong");
-      count.textContent = total;
+      count.textContent = total + " · " + (ballots.size ? Math.round(total * 100 / ballots.size) : 0) + "%";
       const bar = document.createElement("progress");
       bar.max = ballots.size || 1;
       bar.value = total;

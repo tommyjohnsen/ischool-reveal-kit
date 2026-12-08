@@ -1,55 +1,50 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iSchool Reveal Presentation Kit</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iSchool Reveal · Theme gallery</title>
 <style>
-:root { color: #211a2c; background: #f7f5fa; font: 1rem/1.5 system-ui, sans-serif; }
-body { max-width: 66rem; margin: 3rem auto; padding: 0 1.25rem 3rem; }
-h1, h2 { color: #32006e; line-height: 1.1; }
-h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
-h2 { margin-top: 2.2rem; }
-a { color: #4b2e83; }
-nav, .gallery { display: flex; gap: .75rem; flex-wrap: wrap; }
-nav a { padding: .5rem .85rem; background: #32006e; color: #fff; border-radius: .25rem; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
-figure { margin: 0; background: #fff; padding: .75rem; border-top: 3px solid #b7a57a; }
-img { width: 100%; display: block; }
-figcaption { margin-top: .4rem; }
-code { background: #eee8f6; padding: .1em .25em; }
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#271c30;font:17px/1.5 "Open Sans",system-ui,sans-serif}
+main{width:min(1240px,92vw);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid #cfc9c3}a{color:#432260;text-underline-offset:4px}
+header strong{font-size:1.1rem}header a{font-size:.9rem}h1{font:normal clamp(3.2rem,7vw,6.6rem)/.98 Georgia,serif;letter-spacing:-.065em;margin:3rem 0 1.6rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,24%);gap:2.5rem;align-items:start}
+figure{margin:0}figure img{display:block;width:100%;background:#291735}figcaption{display:flex;justify-content:space-between;gap:.5em;padding:.8rem 0;font-size:.9rem}
+aside button{width:100%;display:flex;align-items:center;gap:.8rem;padding:.65rem .8rem;text-align:left;border:0;border-bottom:1px solid #cbc4ba;background:transparent;font:inherit;cursor:pointer;color:#241c29}
+button[aria-pressed=true]{background:#eae2ed;box-shadow:inset 4px 0 #4b2e83;font-weight:700}
+.swatch{width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid #8887}.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0 2.4rem}.actions a{padding:.6rem 1.1rem;border:1px solid #493159;text-decoration:none}.actions a:first-child{background:#382246;color:white}
+footer{align-items:baseline;flex-wrap:wrap;border-top:1px solid #cfc9c3;border-bottom:0;font-size:.84rem}footer p{max-width:60rem}button:focus-visible,a:focus-visible{outline:3px solid #906515;outline-offset:2px}
+@media(max-width:700px){h1{margin-top:1.8rem}.layout{display:flex;flex-direction:column;gap:.8rem}aside{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}figure{width:100%}}
 </style>
-<main>
-<h1>iSchool Reveal Presentation Kit</h1>
-<p>Open the 11-slide sample deck in any theme. Use the arrow keys to move through the presentation.</p>
-<nav aria-label="Open the deck by theme">
-<a href="deck/index.html?theme=light">Light</a>
-<a href="deck/index.html?theme=dark">Dark</a>
-<a href="deck/index.html?theme=purple">Purple</a>
-<a href="deck/index.html?theme=gold">Gold</a>
-<a href="deck/index.html?theme=hacker">Hacker</a>
-<a href="deck/index.html?theme=ascii">ASCII</a>
-<a href="deck/index.html?theme=synthwave">UW Synthwave</a>
-</nav>
+<main><header><strong>iSchool Reveal</strong><a href="https://github.com/tommyjohnsen/ischool-reveal-kit">GitHub repository</a></header>
+<h1>Choose a slide theme.</h1><div class="layout"><figure><img id="cover" src="covers/hacker.jpg" alt="Hacker theme cover"><figcaption><strong id="name">Hacker</strong><span>11-slide workshop</span></figcaption></figure>
+<aside aria-label="Choose a theme"></aside></div>
+<nav class="actions"><a id="deck" href="deck/index.html?theme=hacker">Open deck</a><a id="quiz" href="deck/index.html?theme=hacker#/knowledge-check">Try the quiz</a><a id="poll" href="poll.html?theme=hacker">Start a poll</a></nav>
+<footer><a href="README.md">Setup and layout guide</a><a href="Theme%20Screenshots/hacker-quiz-poll.jpg" id="sample">Quiz and poll screenshot</a><p>Cover photo by Wonderlane. <a href="https://commons.wikimedia.org/wiki/File:Mary_Gates_Hall,_April_2008.jpg">Mary Gates Hall, April 2008</a> under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized and cropped.</p>
+</footer></main>
 
-<h2>Try the quiz and live poll</h2>
-<p><a href="deck/index.html#/knowledge-check">Open the quiz on slide 8</a> and advance once to reveal the answer.</p>
-<p><a href="poll.html">Start a live poll</a> and share the voting link to try it together.</p>
-<h2>Run your own presentation session</h2>
-<p>Run <code>node server.mjs</code> from this folder. The terminal prints links for the projector, presenters and voters. Use the presenter remote to open the poll on slide 9 and reveal the tally.</p>
-<p>To adapt the deck, edit <a href="index.qmd">index.qmd</a> and run <code>quarto render</code>. <a href="https://github.com/tommyjohnsen/ischool-reveal-kit#readme">Read the setup guide</a> or <a href="https://github.com/tommyjohnsen/ischool-reveal-kit/archive/refs/heads/main.zip">download the full kit</a>.</p>
-<h2>Screenshot gallery</h2>
-<p>Each theme shows the cover and a content slide. The quiz and poll screenshots use ten sample votes.</p>
-<div class="gallery">
-<figure><a href="Theme%20Screenshots/light.jpg"><img loading="lazy" src="Theme%20Screenshots/light.jpg" alt="Light slide comparison"></a><figcaption>Light</figcaption></figure>
-<figure><a href="Theme%20Screenshots/dark.jpg"><img loading="lazy" src="Theme%20Screenshots/dark.jpg" alt="Dark slide comparison"></a><figcaption>Dark</figcaption></figure>
-<figure><a href="Theme%20Screenshots/purple.jpg"><img loading="lazy" src="Theme%20Screenshots/purple.jpg" alt="Purple slide comparison"></a><figcaption>Purple</figcaption></figure>
-<figure><a href="Theme%20Screenshots/gold.jpg"><img loading="lazy" src="Theme%20Screenshots/gold.jpg" alt="Gold slide comparison"></a><figcaption>Gold</figcaption></figure>
-<figure><a href="Theme%20Screenshots/hacker.jpg"><img loading="lazy" src="Theme%20Screenshots/hacker.jpg" alt="Hacker slide comparison"></a><figcaption>Hacker</figcaption></figure>
-<figure><a href="Theme%20Screenshots/ascii.jpg"><img loading="lazy" src="Theme%20Screenshots/ascii.jpg" alt="ASCII slide comparison"></a><figcaption>ASCII</figcaption></figure>
-<figure><a href="Theme%20Screenshots/synthwave.jpg"><img loading="lazy" src="Theme%20Screenshots/synthwave.jpg" alt="UW Synthwave slide comparison"></a><figcaption>UW Synthwave</figcaption></figure>
-<figure><a href="Theme%20Screenshots/hacker-quiz-poll.jpg"><img loading="lazy" src="Theme%20Screenshots/hacker-quiz-poll.jpg" alt="Hacker quiz and poll slide comparison"></a><figcaption>Hacker quiz and poll</figcaption></figure>
-<figure><a href="Theme%20Screenshots/ascii-quiz-poll.jpg"><img loading="lazy" src="Theme%20Screenshots/ascii-quiz-poll.jpg" alt="ASCII quiz and poll slide comparison"></a><figcaption>ASCII quiz and poll</figcaption></figure>
-<figure><a href="Theme%20Screenshots/synthwave-quiz-poll.jpg"><img loading="lazy" src="Theme%20Screenshots/synthwave-quiz-poll.jpg" alt="UW Synthwave quiz and poll slide comparison"></a><figcaption>UW Synthwave quiz and poll</figcaption></figure>
-</div>
-<p>Cover photo by Wonderlane. <a href="https://commons.wikimedia.org/wiki/File:Mary_Gates_Hall,_April_2008.jpg">Mary Gates Hall, April 2008</a> under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, resized and cropped.</p>
-</main>
+<script>
+const themes = [
+ ["light","Light","#fff","#b7a57a"],["dark","Dark","#19161e","#d8bfff"],["purple","Purple","#32006e","#b7a57a"],["gold","Gold","#e8e3d3","#32006e"],
+ ["hacker","Hacker","#071617","#89ffd0"],["ascii","ASCII","#fbf6e8","#38244f"],["synthwave","UW Synthwave","#381b59","#ffc357"]
+];
+const buttons = new Map();
+function selectTheme(id,label) {
+ document.querySelector("#cover").src = "covers/"+id+".jpg";
+ document.querySelector("#cover").alt = label+" theme cover";
+ document.querySelector("#name").textContent = label;
+ const deck = "deck/index.html?theme="+id;
+ document.querySelector("#deck").href = deck;
+ document.querySelector("#quiz").href = deck+"#/knowledge-check";
+ document.querySelector("#poll").href = "poll.html?theme="+id;
+ const sample = document.querySelector("#sample");
+ const special = ["hacker","ascii","synthwave"].includes(id);
+ sample.textContent = special ? "Quiz and poll screenshot" : "Cover and content screenshot";
+ sample.href = "Theme%20Screenshots/"+id+(special?"-quiz-poll":"")+".jpg";
+ for (const [key,button] of buttons) button.setAttribute("aria-pressed", String(key===id));
+}
+for (const [id,label,bg,accent] of themes) {
+ const button = document.createElement("button"), swatch=document.createElement("span");
+ swatch.className="swatch"; swatch.style.background="linear-gradient(135deg,"+bg+" 55%,"+accent+" 55%)";
+ button.append(swatch,label); button.onclick=()=>selectTheme(id,label);
+ buttons.set(id,button); document.querySelector("aside").append(button);
+}
+selectTheme("hacker","Hacker");
+</script></html>

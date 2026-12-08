@@ -19,6 +19,19 @@ input { width:100%; box-sizing:border-box; padding:.6rem; margin:.35rem 0 .8rem;
 .result { display:grid; grid-template-columns:1fr auto; gap:.15rem .6rem; margin:.8rem 0; }
 progress { grid-column:1/-1; width:100%; accent-color:#4b2e83; }
 small { display:block; margin-top:2rem; }
+
+:root { --paper:#fbf9f3;--text:#251933;--title:#32006e;--rule:#94774d;--face:system-ui,sans-serif;background:var(--paper);color:var(--text);font-family:var(--face); }
+:root[data-theme=dark]{--paper:#19161e;--title:#d8bfff;--text:#fff;--rule:#e8d3a2}
+:root[data-theme=purple]{--paper:#32006e;--title:white;--text:white;--rule:#e8d3a2}
+:root[data-theme=gold]{--paper:#e8e3d3}
+:root[data-theme=hacker]{--paper:#071617;--title:#89ffd0;--text:#ddf7ed;--rule:#ffd279;--face:ui-monospace,monospace}
+:root[data-theme=ascii]{--paper:#fbf6e8;--title:#38244f;--rule:#906632;--face:"Courier New",monospace}
+:root[data-theme=synthwave]{--paper:#170d2d;--title:#ffe4a0;--text:#f7edf9;--rule:#e991ec}
+main{max-width:48rem;border-top:.4rem solid var(--rule);padding-top:1.2rem}
+a,h1{color:var(--title)}h1{letter-spacing:-.045em}
+button,input{color:var(--text);background:var(--paper);border:1px solid var(--rule)}
+.primary,button[aria-pressed=true]{color:var(--paper);background:var(--title)}progress{accent-color:var(--rule)}
+.result{padding:.5rem 0;border-bottom:1px solid var(--rule)}
 </style>
 <script src="poll.js" defer></script>
 </head>

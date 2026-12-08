@@ -34,7 +34,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-907cc751fb10e62061c5cd4406d22dfb.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-f46949049b43639d4522d3759107fbb2.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -579,12 +579,32 @@ Approve a limited sandbox.
         art.textContent = "+\n                                                                                     +\n\n                                                             @@@@@o@@@@@\n                                                           @@ooooooooooo@@\n                                                         @@ooooooooooooooo@@\n                                               \\\\        @@ooooooooooooooo@@\n                                         +    /##\\       @ooooooooooooooooo@\n                                             /####\\      @@ooooooooooooooo@@\n                                        //////#* ##\\     @@ooooooooooooooo@@\n                   +                   /###/##  ..##\\ \\\\\\  @@ooooooooooo@@\n                                      /######   ...##\\\\##\\   @@@@@o@@@@@\n                                     /##.*   .......######\\\n                                //  /##***   .......+#***##\\\n                               /#///##*   ........+***  ..##\\   \\                 +\n                              /######**  .......+++***.....##\\\\\\\\\\\\\n                             /##.*##   .......++*** .......:######\\\n               ////     /   /##++*** .......:+++**.......:::+###.##\\\n              ////// ///////##***  .......+++***.......::+++*......#\\   \\\\\n             /#####////######+***.......::+++*........:::++........##\\\\\\##\\\n             /#   .#####.###** .......:+++**.......:::+++.........::#######\\\n            /#* ....#..:+++**.......:::+++.........:::+....... ...::.###..##\\\n           /# .......+++***.......::+++*........:::++..........:::.......  #\\\n      /////##......::+++*........:::++..........:::.......  ...:.......*   .#\\\\\\\\\\\\\n     //#####.....:+++**.......:::+++.........:::+....... ...::.......   .....#####\\\\\n     /#####....:::+++.........:::+....... ...::.......   ..........**   .....######\\\n    /#.......::+++*........:::++..........:::.......  ...:.......*   .........***  #\\\n   /#.......:::++..........:::.......  ...:.......*   .........***   .......++*** ..#\\\n///##....:::+++.........:::+....... ...::.......   ..........**   ........+***  ....##\n//##.....:::+....... ...::.......   ..........**   ........+***  .......+++***.......#\n###...:::++..........:::.......  ...:.......*   .........***   .......++*** .......:++\n......:::.......  ...:.......*   .........***   .......++*** .......:+++**.......:::++\n...:::+....... ...::.......   ..........**   ........+***  .......+++***.......::+++*.\n...::.......   ..........**   ........+***  .......+++***.......::+++*........:::++...\n:::.......  ...:.......*   .........***   .......++*** .......:+++**.......:::+++.....\n:.......*   .........***   .......++*** .......:+++**.......:::+++.........:::+.......\n......   ..........**   ........+***  .......+++***.......::+++*........:::++.........\n....**   ........+***  .......+++***.......::+++*........:::++..........:::.......  ..";
         coverImage.append(art);
       }
+      const quiz = document.querySelector(".quiz");
+      if (quiz) {
+        const options = [...quiz.querySelectorAll("ol li")];
+        const feedback = quiz.querySelector(".fragment");
+        options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = option.textContent;
+          option.replaceChildren(button);
+          button.onclick = () => {
+            quiz.dataset.answered = "yes";
+            options.forEach((item, i) => {
+              item.dataset.state = i === 1 ? "correct" : item === option ? "retry" : "";
+              item.firstChild.setAttribute("aria-pressed", String(item === option));
+            });
+            if (feedback) feedback.setAttribute("aria-live", "polite");
+            window.Reveal?.navigateFragment(0);
+          };
+        });
+      }
       const connected = location.pathname.startsWith("/deck/");
       const poll = document.querySelector("#poll-widget");
       if (!connected) {
         if (poll) {
           const link = document.createElement("a");
-          link.href = "../poll.html";
+          link.href = "../poll.html?theme=" + palette;
           link.textContent = "Start a live poll";
           poll.replaceChildren(link);
         }

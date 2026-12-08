@@ -187,3 +187,12 @@ $presentation-heading-font: "Encode Sans", system-ui, sans-serif;
   .reveal .slides .card { background:linear-gradient(145deg,#402156,#26163d); border-top:4px solid #eea6e8; }
   .reveal .slides .metrics h3 { color:#ffdb87; font-style:italic; }
 }
+
+.reveal .slides .quiz ol { display:grid; gap:12px; list-style:none; margin:0; counter-reset:answer; width:100%; }
+.reveal .slides .quiz li { display:flex; align-items:center; gap:.6em; margin:0; padding:0 .55em; counter-increment:answer; border:2px solid var(--edge); }
+.reveal .slides .quiz li::before { content:counter(answer, upper-alpha); font:bold .9em monospace; color:var(--link); }
+.quiz li button { flex:1; padding:.32em 0; text-align:left; font:inherit; color:inherit; background:transparent; border:0; cursor:pointer; }
+.quiz li:focus-within { outline:3px solid var(--link); }
+.reveal .slides .quiz li[data-state="correct"] {border-color:var(--link);background:var(--panel);}
+.quiz li[data-state="correct"]::after {content:"Correct"; font-size:.7em; font-weight:700;}
+.quiz li[data-state="retry"]::after {content:"Your choice"; font-size:.7em;}
