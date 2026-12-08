@@ -1,0 +1,180 @@
+---
+pagetitle: "The pilot decision · UW iSchool seminar"
+---
+
+## The pilot decision {.cover}
+
+::: {.byline}
+UW Information School  /  Seminar workshop
+:::
+
+Should an AI assistant answer questions about campus policy?
+
+<div class="cover-image"><img src="assets/mary-gates-hall.jpg" alt="Mary Gates Hall, home of the UW Information School" class="panorama"></div>
+
+## One question, two answers {.evidence-slide}
+
+A staff member asks whether a student can request a deadline extension. Which source would you trust?
+
+:::: {.evidence-pair}
+::: {.evidence-item}
+<h3>Assistant response</h3>
+
+“All extension requests must be filed within five working days.”
+:::
+::: {.evidence-item}
+<h3>Policy excerpt</h3>
+
+“Students may request an extension from the course instructor.”
+:::
+::::
+
+<details class="finding"><summary>Inspect the discrepancy</summary>The assistant added a deadline. A reviewer needs to check the original policy before forwarding this answer.</details>
+
+::: {.attribution}
+Fictional excerpts for discussion
+:::
+
+## Design a narrower pilot
+
+::: {.hero}
+<h3>Start with one team and one workflow.</h3>
+
+Use approved source material, require reviewers to verify outputs, and define who can pause the pilot.
+:::
+
+::: {.card-grid}
+::: {.card}
+<h3>Scope</h3>
+
+One team answering internal policy questions.
+:::
+::: {.card}
+<h3>Guardrail</h3>
+
+Approved documents and named reviewers.
+:::
+::: {.card}
+<h3>Decision</h3>
+
+Expand, revise, or stop after 30 days.
+:::
+:::
+
+## The reviewer’s question {.quote-slide}
+
+> If the assistant gives the wrong answer, who will notice, and what can they do about it?
+
+::: {.attribution}
+Discussion prompt · Pilot design workshop
+:::
+
+## Compare the options
+
+| Approach | What you learn | What you need |
+|:--|:--|:--|
+| Document-only sandbox | Whether answers are grounded | Approved test documents |
+| Staff-only pilot | Whether review fits the workflow | Trained reviewers |
+| Broad rollout | How the tool behaves at scale | Strong evidence from prior stages |
+
+::: {.note}
+**Recommendation:** Start in the sandbox and agree on what evidence would justify a staff pilot.
+:::
+
+## The first 30 days
+
+::: {.card-grid .steps}
+::: {.card}
+<h3>01 · Define</h3>
+
+Choose one task, one owner, and a clear stop condition.
+:::
+::: {.card}
+<h3>02 · Test</h3>
+
+Try realistic questions. Record unsupported answers and review time.
+:::
+::: {.card}
+<h3>03 · Decide</h3>
+
+Review the evidence and choose whether to expand, revise, or stop.
+:::
+:::
+
+## Pilot targets
+
+::: {.card-grid .metrics}
+::: {.card}
+<h3>20</h3>
+
+Sample questions reviewed
+:::
+::: {.card}
+<h3>2</h3>
+
+Independent reviewers
+:::
+::: {.card}
+<h3>30</h3>
+
+Days before the checkpoint
+:::
+:::
+
+::: {.attribution}
+Illustrative targets for this sample deck
+:::
+
+## Knowledge check {.quiz}
+
+An answer sounds right but has no traceable source. What should the reviewer do first?
+
+1. Accept it if the wording sounds confident.
+2. Verify it against an approved source.
+3. Ask the assistant to repeat the answer.
+
+::: {.fragment .note}
+**Answer: 2.** Check the claim against an approved source before acting on it.
+:::
+
+## Cast your vote {.poll-slide}
+
+Which safeguard would you require before launching an internal AI assistant?
+
+::: {.card-grid}
+::: {.card}
+<h3>A</h3>
+
+Restrict access
+:::
+::: {.card}
+<h3>B</h3>
+
+Verify outputs
+:::
+::: {.card}
+<h3>C</h3>
+
+Limit sensitive data
+:::
+:::
+
+<div id="poll-widget" aria-live="polite"></div>
+
+## What would change your vote? {.section}
+
+Suppose reviewers caught every unsupported answer, but checking each one took longer than answering the original question.
+
+**Would you still expand the pilot?**
+
+## Close with a decision
+
+::: {.hero}
+<h3>Approve a limited sandbox.</h3>
+
+Name the owner, approve the test material, and schedule the evidence review.
+:::
+
+::: {.note}
+**Next meeting:** Bring examples of useful answers, failures, and reviewer effort.
+:::

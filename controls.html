@@ -1,0 +1,85 @@
+<script>
+(() => {
+  const modes = ["light", "dark", "purple", "gold", "hacker", "ascii", "synthwave"];
+  const preset = new URLSearchParams(location.search).get("theme");
+  const palette = modes.includes(preset) ? preset : "light";
+  document.documentElement.dataset.palette = palette;
+  const coverImage = document.querySelector(".cover-image");
+  if (coverImage) {
+    const art = document.createElement("pre");
+    art.className = "ascii-ridge";
+    art.setAttribute("aria-hidden", "true");
+    art.textContent = "+\n                                                                                     +\n\n                                                             @@@@@o@@@@@\n                                                           @@ooooooooooo@@\n                                                         @@ooooooooooooooo@@\n                                               \\\\        @@ooooooooooooooo@@\n                                         +    /##\\       @ooooooooooooooooo@\n                                             /####\\      @@ooooooooooooooo@@\n                                        //////#* ##\\     @@ooooooooooooooo@@\n                   +                   /###/##  ..##\\ \\\\\\  @@ooooooooooo@@\n                                      /######   ...##\\\\##\\   @@@@@o@@@@@\n                                     /##.*   .......######\\\n                                //  /##***   .......+#***##\\\n                               /#///##*   ........+***  ..##\\   \\                 +\n                              /######**  .......+++***.....##\\\\\\\\\\\\\n                             /##.*##   .......++*** .......:######\\\n               ////     /   /##++*** .......:+++**.......:::+###.##\\\n              ////// ///////##***  .......+++***.......::+++*......#\\   \\\\\n             /#####////######+***.......::+++*........:::++........##\\\\\\##\\\n             /#   .#####.###** .......:+++**.......:::+++.........::#######\\\n            /#* ....#..:+++**.......:::+++.........:::+....... ...::.###..##\\\n           /# .......+++***.......::+++*........:::++..........:::.......  #\\\n      /////##......::+++*........:::++..........:::.......  ...:.......*   .#\\\\\\\\\\\\\n     //#####.....:+++**.......:::+++.........:::+....... ...::.......   .....#####\\\\\n     /#####....:::+++.........:::+....... ...::.......   ..........**   .....######\\\n    /#.......::+++*........:::++..........:::.......  ...:.......*   .........***  #\\\n   /#.......:::++..........:::.......  ...:.......*   .........***   .......++*** ..#\\\n///##....:::+++.........:::+....... ...::.......   ..........**   ........+***  ....##\n//##.....:::+....... ...::.......   ..........**   ........+***  .......+++***.......#\n###...:::++..........:::.......  ...:.......*   .........***   .......++*** .......:++\n......:::.......  ...:.......*   .........***   .......++*** .......:+++**.......:::++\n...:::+....... ...::.......   ..........**   ........+***  .......+++***.......::+++*.\n...::.......   ..........**   ........+***  .......+++***.......::+++*........:::++...\n:::.......  ...:.......*   .........***   .......++*** .......:+++**.......:::+++.....\n:.......*   .........***   .......++*** .......:+++**.......:::+++.........:::+.......\n......   ..........**   ........+***  .......+++***.......::+++*........:::++.........\n....**   ........+***  .......+++***.......::+++*........:::++..........:::.......  ..";
+    coverImage.append(art);
+  }
+  const connected = location.pathname.startsWith("/deck/");
+  const poll = document.querySelector("#poll-widget");
+  if (!connected) {
+    if (poll) {
+      const link = document.createElement("a");
+      link.href = "../poll.html";
+      link.textContent = "Start a live poll";
+      poll.replaceChildren(link);
+    }
+    return;
+  }
+  let lastVersion = -1;
+  let pending = false;
+  async function sync() {
+    if (pending) return;
+    pending = true;
+    try {
+      const response = await fetch("/api/state", {cache: "no-store"});
+      if (!response.ok) return;
+      const state = await response.json();
+      if (state.version === lastVersion || !window.Reveal?.isReady()) return;
+      lastVersion = state.version;
+      document.documentElement.dataset.palette = preset && modes.includes(preset) ? palette : state.theme;
+      const reveal = window.Reveal;
+      reveal.configure({ touch: false, controls: false, hash: false });
+      const target = reveal.getSlides()[state.slide - 1];
+      if (target) {
+        const {h, v} = reveal.getIndices(target);
+        reveal.slide(h, v);
+      }
+      if (poll) {
+        poll.replaceChildren();
+        const text = document.createElement("div");
+        text.textContent = state.poll === "results"
+          ? "Class results"
+          : state.poll === "open" ? "Voting is open. Scan the QR code or visit " + location.origin + "/vote"
+          : "Voting is closed.";
+        poll.append(text);
+        if (state.poll === "results") {
+          const total = Object.values(state.results).reduce((sum, count) => sum + count, 0);
+          for (const [choice, count] of Object.entries(state.results)) {
+            const row = document.createElement("div");
+            row.className = "poll-result";
+            const label = document.createElement("span");
+            label.textContent = choice;
+            const bar = document.createElement("progress");
+            bar.max = total || 1;
+            bar.value = count;
+            bar.setAttribute("aria-label", choice);
+            const value = document.createElement("span");
+            value.textContent = count;
+            row.append(label, bar, value);
+            poll.append(row);
+          }
+        }
+        if (state.poll === "open") {
+          const qr = document.createElement("img");
+          qr.src = "/vote-qr.svg";
+          qr.alt = "QR code for " + location.origin + "/vote";
+          qr.style.width = "180px";
+          qr.onerror = () => qr.remove();
+          poll.append(qr);
+        }
+      }
+    } catch { /* Retry on the next refresh. */ }
+    finally { pending = false; }
+  }
+  sync();
+  setInterval(sync, 500);
+})();
+</script>

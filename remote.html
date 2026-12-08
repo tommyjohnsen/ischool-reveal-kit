@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentation controls</title>
+<style>
+body { font: 1rem system-ui; color: #211a2c; background: #fff; margin: 2rem auto; padding: 0 1rem; max-width: 36rem }
+h1 { color: #32006e } button,input { font: inherit; padding: .6rem; margin: .2rem }
+fieldset { border: 1px solid #b7a57a; margin: 1rem 0 } button { cursor: pointer }
+</style>
+<h1 id="heading"></h1>
+<p id="state" aria-live="polite"></p>
+<form id="controls"></form>
+<p id="message" role="status"></p>
+<script type="module">
+const presenter = location.pathname === "/remote";
+const key = location.hash.slice(1);
+const heading = document.querySelector("#heading");
+const panel = document.querySelector("#controls");
+const summary = document.querySelector("#state");
+const message = document.querySelector("#message");
+heading.textContent = presenter ? "Presenter remote" : "Audience vote";
+let state;
+let busy = false;
+let voter;
+if (!presenter) {
+  voter = localStorage.getItem("ischool-voter") || Array.from(
+    crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")
+  ).join("");
+  localStorage.setItem("ischool-voter", voter);
+}
+function button(label, data, parent = panel) {
+  const node = document.createElement("button");
+  node.type = "button";
+  node.textContent = label;
+  node.onclick = () => send(typeof data === "function" ? data() : data);
+  parent.append(node);
+}
+async function sync() {
+  const response = await fetch("/api/state", {cache: "no-store"});
+  const next = await response.json();
+  if (state?.version === next.version) return;
+  state = next;
+  summary.textContent = presenter
+    ? `Slide ${state.slide} · ${state.theme} theme · Voting ${state.poll}`
+    : state.poll === "open" ? "Choose one answer" : "Voting is closed";
+  if (!presenter) {
+    panel.replaceChildren();
+    if (state.poll === "open") state.choices.forEach(choice => button(choice, {choice, id: voter}));
+  }
+}
+async function send(data) {
+  if (busy || !state) return;
+  busy = true;
+  try {
+    const response = await fetch(presenter ? "/api/control" : "/api/vote", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", ...(presenter ? {Authorization: "Bearer " + key} : {})},
+      body: JSON.stringify({...data, version: state.version})
+    });
+    const result = await response.json();
+    message.textContent = result.error || (presenter ? "Updated" : "Vote recorded");
+    await sync();
+  } catch { message.textContent = "Connection lost. Try again."; }
+  finally { busy = false; }
+}
+if (presenter) {
+  button("Previous", () => ({slide: Math.max(1, state?.slide - 1)}));
+  button("Next", () => ({slide: Math.min(state?.total, state?.slide + 1)}));
+  const jump = document.createElement("input");
+  jump.type = "number";
+  jump.min = "1";
+  jump.value = "1";
+  jump.setAttribute("aria-label", "Slide number");
+  panel.append(jump);
+  button("Go to slide", () => ({slide: Number(jump.value)}));
+  const group = document.createElement("fieldset");
+  group.setAttribute("aria-label", "Theme");
+  ["light", "dark", "purple", "gold", "hacker", "ascii", "synthwave"].forEach(theme => button(({ascii: "ASCII", hacker: "Hacker", synthwave: "UW Synthwave"})[theme] || theme, {theme}, group));
+  panel.append(group);
+  button("Open new poll", {poll: "open"});
+  button("Close voting", {poll: "closed"});
+  button("Reveal tally", {poll: "results"});
+}
+panel.onsubmit = event => event.preventDefault();
+function refresh() { sync().catch(() => { summary.textContent = "Reconnecting…"; }); }
+refresh();
+setInterval(refresh, 600);
+</script>

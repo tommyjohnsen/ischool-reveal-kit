@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live classroom poll</title>
+<style>
+:root { color: #251933; background: #f7f5fa; font: 1.05rem/1.5 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem 3rem; }
+h1 { color: #32006e; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.05; margin: 1.2rem 0; }
+a { color: #4b2e83; }
+button, input { font: inherit; }
+button { cursor: pointer; padding: .65rem 1rem; border: 1px solid #4b2e83; border-radius: .25rem; color: #32006e; background: #fff; }
+button:disabled { opacity: .65; cursor: default; }
+.primary, button[aria-pressed=true] { color: white; background: #32006e; }
+.actions { display:flex; gap:.6rem; flex-wrap:wrap; }
+input { width:100%; box-sizing:border-box; padding:.6rem; margin:.35rem 0 .8rem; }
+#vote-buttons button { display:block; margin:.6rem 0; width:100%; text-align:left; }
+.result { display:grid; grid-template-columns:1fr auto; gap:.15rem .6rem; margin:.8rem 0; }
+progress { grid-column:1/-1; width:100%; accent-color:#4b2e83; }
+small { display:block; margin-top:2rem; }
+</style>
+<script src="poll.js" defer></script>
+</head>
+<body><main>
+<a href="./">Theme previews</a>
+<h1>Which safeguard would you require before launching an internal AI assistant?</h1>
+<section id="host" hidden>
+<p>Start a room and share its voting link. Keep this tab open to collect votes and reveal the tally.</p>
+<button id="start" class="primary">Start poll</button>
+<div id="room" hidden>
+<label for="share-url">Voting link</label>
+<input id="share-url" readonly>
+<div class="actions">
+<button id="copy">Copy voting link</button>
+<button id="reveal" class="primary">Close poll and reveal tally</button>
+</div>
+<p id="count" aria-live="polite"></p>
+<div id="results" aria-live="polite"></div>
+</div>
+</section>
+<section id="voter" hidden>
+<p>Choose one safeguard. You can update your choice while the host is collecting votes.</p>
+<div id="vote-buttons"></div>
+</section>
+<p id="status" role="status"></p>
+<small>This classroom demo relays your choice and a random browser identifier through <a href="https://docs.ntfy.sh/publish/#public-topics">ntfy.sh public topics</a>.</small>
+</main></body>
+</html>
